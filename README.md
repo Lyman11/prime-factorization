@@ -1,16 +1,48 @@
-# React + Vite
+# 质因数破解系统 (Prime Factorization System)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+这是一个基于 React + Vite 构建的互动式教学网页应用。专为儿童设计，旨在通过充满科技感和探索乐趣的“骇客破解”风格，帮助孩子直观地理解**“分解质因数”**的数学概念。
 
-Currently, two official plugins are available:
+## ✨ 核心功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+*   **交互式探索**：点击树状图中的数字节点（合数），即可看到它动态分裂成两个更小的因子。
+*   **视觉反馈设计**：
+    *   **青色节点 (Cyan)**：代表可以继续分解的合成数字（合数）。
+    *   **红色发光节点 (Red)**：代表已经分解到底的“底层积木”（质数）。
+*   **支持任意数字**：内置 60, 75, 84, 5865 等经典示例，同时支持在输入框内自定义输入任意自然数进行自动生成和手动破解。
+*   **数学小百科**：内置极客风格的系统终端提示框，用简单的比喻解释什么是质数。
 
-## React Compiler
+## 🚀 本地运行指南
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+要将此项目在您的本地电脑上运行起来，请按照以下步骤操作：
 
-## Expanding the ESLint configuration
+### 1. 安装依赖
+首先确保您的电脑上已经安装了 [Node.js](https://nodejs.org/)。然后在终端中进入项目根目录，运行：
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+### 2. 启动本地开发服务器
+运行以下命令启动项目：
+
+```bash
+npm run dev
+```
+
+启动成功后，您可以在浏览器中打开 `http://localhost:5173/` 访问该应用。
+
+## 🌐 部署说明
+
+本项目采用标准的 Vite 构建流，原生支持一键部署到各种云平台（如 Vercel, Netlify 或 GitHub Pages）。
+
+**使用 Vercel 部署：**
+1. 将此代码仓库推送到您的 GitHub。
+2. 登录 Vercel，导入此仓库。
+3. 保持默认配置并点击 Deploy 即可。您也可以在 Vercel 中为它绑定您在 Cloudflare 上的自定义域名。
+
+## 🛠 技术栈
+
+*   **框架**: React 19 + Vite 8
+*   **动画引擎**: Framer Motion (提供丝滑的节点生成和布局过渡动画)
+*   **样式体系**: Vanilla CSS + CSS Variables (纯原生树状连线，完美居中适配)
+*   **图标库**: Lucide React
