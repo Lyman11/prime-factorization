@@ -1,7 +1,10 @@
 import React from 'react';
 import { Terminal, Database } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const PrimeInfo = () => {
+  const { t } = useLanguage();
+
   return (
     <div style={{
       backgroundColor: 'rgba(15, 23, 42, 0.6)',
@@ -38,13 +41,13 @@ const PrimeInfo = () => {
           textTransform: 'uppercase'
         }}>
           <Terminal size={16} color="#00f0ff" />
-          系统定义：质数（Prime）
+          {t('primeInfo', 'title')}
         </h3>
         <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: '#94a3b8' }}>
-          <strong>[底层数据节点]</strong> 质数是构成所有自然数的“底层建筑模块”。<br/>
-          它是一个严格大于 1 的自然数，并且具有极高的加密特性：<strong>它只能被 1 和它自己整除</strong>。<br/>
-          <span style={{ color: '#00f0ff' }}>// 核心序列：[2, 3, 5, 7, 11...] 均为不可分割的质数节点。</span><br/>
-          <span style={{ color: '#64748b' }}>// 注意：像 4 或 6 这样的合数（Composite），系统允许您点击它们以继续向下破解分解。</span>
+          <strong>{t('primeInfo', 'p1').split(' ')[0]}</strong> {t('primeInfo', 'p1').split(' ').slice(1).join(' ')}<br/>
+          {t('primeInfo', 'p2')}<br/>
+          <span style={{ color: '#00f0ff' }}>{t('primeInfo', 'p3')}</span><br/>
+          <span style={{ color: '#64748b' }}>{t('primeInfo', 'p4')}</span>
         </p>
       </div>
     </div>

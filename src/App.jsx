@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import PrimeInfo from './components/PrimeInfo';
 import ExampleSelector from './components/ExampleSelector';
 import FactorTree from './components/FactorTree';
+import { useLanguage } from './contexts/LanguageContext';
 
 function App() {
   const [currentExample, setCurrentExample] = useState(60);
   const [inputValue, setInputValue] = useState('');
+  const { t, toggleLanguage, language } = useLanguage();
 
   const handleCustomSubmit = (e) => {
     e.preventDefault();
@@ -14,15 +16,36 @@ function App() {
       setCurrentExample(num);
       setInputValue('');
     } else {
-      alert("请输入一个大于 1 的有效数字！");
+      alert(t('app', 'alertInvalidInput'));
     }
   };
 
   return (
     <div className="app-container">
+      {/* Language Toggle Button */}
+      <button 
+        onClick={toggleLanguage}
+        style={{
+          position: 'absolute',
+          top: '20px',
+          right: '20px',
+          padding: '0.5rem 1rem',
+          backgroundColor: 'rgba(0, 240, 255, 0.1)',
+          color: '#00f0ff',
+          border: '1px solid #00f0ff',
+          borderRadius: '4px',
+          fontFamily: 'Roboto Mono, monospace',
+          cursor: 'pointer',
+          zIndex: 100,
+          boxShadow: '0 0 10px rgba(0, 240, 255, 0.2)'
+        }}
+      >
+        {t('app', 'langToggle')}
+      </button>
+
       <div className="header">
-        <h1 className="title">质因数破解系统</h1>
-        <p className="subtitle">系统就绪。输入数据并点击节点以向下破解结构。</p>
+        <h1 className="title">{t('app', 'title')}</h1>
+        <p className="subtitle">{t('app', 'subtitle')}</p>
       </div>
 
       <PrimeInfo />
@@ -32,7 +55,6 @@ function App() {
         onSelect={setCurrentExample} 
       />
 
-      {/* 自定义输入框 */}
       <form onSubmit={handleCustomSubmit} style={{
         display: 'flex',
         gap: '1rem',
@@ -45,7 +67,7 @@ function App() {
           type="number" 
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          placeholder="输入要破解的数字 (例如 100)"
+          placeholder={t('app', 'customInputPlaceholder')}
           style={{
             flex: 1,
             padding: '0.75rem 1rem',
@@ -54,7 +76,7 @@ function App() {
             borderRadius: '4px',
             color: '#e2e8f0',
             fontFamily: 'Roboto Mono, monospace',
-            fontSize: '1rem',
+            fontSize: '0.9rem',
             outline: 'none',
             boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.5)'
           }}
@@ -70,7 +92,7 @@ function App() {
           cursor: 'pointer',
           boxShadow: '0 0 10px rgba(255, 0, 85, 0.4)'
         }}>
-          破解
+          {t('app', 'submitBtn')}
         </button>
       </form>
 
@@ -108,7 +130,7 @@ function App() {
         textTransform: 'uppercase',
         letterSpacing: '1px'
       }}>
-        &gt; 系统提示：青色节点表示合成数字（合数），红色发光节点表示最终底层结构（质数）。
+        {t('app', 'footerTip')}
       </div>
     </div>
   );

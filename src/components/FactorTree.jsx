@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { isPrime, getFirstFactor } from '../utils/primes';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const TreeNode = ({ value, id, onSplit }) => {
   const isPrimeNum = isPrime(value);
   const [hasSplit, setHasSplit] = useState(false);
   const [children, setChildren] = useState(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setHasSplit(false);
@@ -32,7 +34,7 @@ const TreeNode = ({ value, id, onSplit }) => {
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
         className={`node-circle ${isPrimeNum ? 'prime' : 'composite'} ${!isPrimeNum && !hasSplit ? 'clickable' : ''}`}
         onClick={handleNodeClick}
-        title={isPrimeNum ? "PRIME_DETECTED" : hasSplit ? "" : "CLICK_TO_DECRYPT"}
+        title={isPrimeNum ? t('tree', 'primeTooltip') : hasSplit ? "" : t('tree', 'compositeTooltip')}
         style={{ margin: '0 auto' }}
       >
         {value}

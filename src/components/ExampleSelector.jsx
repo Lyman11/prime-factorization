@@ -1,8 +1,11 @@
 import React from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const examples = [60, 75, 84, 5865];
 
 const ExampleSelector = ({ current, onSelect }) => {
+  const { t } = useLanguage();
+
   return (
     <div style={{
       display: 'flex',
@@ -52,7 +55,7 @@ const ExampleSelector = ({ current, onSelect }) => {
               boxShadow: '0 0 10px #00f0ff'
             }}></span>
           )}
-          数据_{num}
+          {t('selector', 'dataPrefix')}{num}
         </button>
       ))}
     </div>
