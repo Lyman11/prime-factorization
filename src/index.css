@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --bg-color: #0b0f19;
+  --text-color: #e2e8f0;
+  --primary-color: #00f0ff;
+  --primary-hover: #00c3ff;
+  --node-bg: rgba(11, 15, 25, 0.8);
+  --node-border: #1e293b;
+  --prime-color: #ff0055;
+  --prime-bg: rgba(255, 0, 85, 0.1);
+  --composite-color: #00f0ff;
+  --composite-bg: rgba(0, 240, 255, 0.1);
+  --line-color: #334155;
+  --glow-prime: 0 0 15px rgba(255, 0, 85, 0.5);
+  --glow-composite: 0 0 15px rgba(0, 240, 255, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+  background-image: 
+    linear-gradient(rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto Mono', monospace;
+  letter-spacing: 1px;
+}
+
+button {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* CSS Tree Layout */
+.tree {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.tree ul {
+  padding-top: 20px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.tree li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  list-style-type: none;
+  position: relative;
+  padding: 20px 10px 0 10px;
+}
+
+/* Connectors */
+.tree li::before, .tree li::after {
+  content: '';
+  position: absolute; 
+  top: 0; 
+  right: 50%;
+  border-top: 2px solid var(--line-color);
+  width: 50%; 
+  height: 20px;
+}
+
+.tree li::after {
+  right: auto; 
+  left: 50%;
+  border-left: 2px solid var(--line-color);
+}
+
+.tree li:only-child::after, .tree li:only-child::before {
+  display: none;
+}
+
+.tree li:only-child { 
+  padding-top: 0;
+}
+
+.tree li:first-child::before, .tree li:last-child::after {
+  border: 0 none;
+}
+
+.tree li:last-child::before {
+  border-right: 2px solid var(--line-color);
+}
+
+.tree ul::before {
+  content: '';
+  position: absolute; 
+  top: 0; 
+  left: 50%;
+  border-left: 2px solid var(--line-color);
+  width: 0; 
+  height: 20px;
+  transform: translateX(-50%);
+}
+
+/* Node Styles */
+.node-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px; /* Slightly square for tech feel */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 700;
+  background-color: var(--node-bg);
+  border: 2px solid var(--node-border);
+  transition: all 0.3s ease;
+  z-index: 10;
+  position: relative;
+  user-select: none;
+  backdrop-filter: blur(5px);
+}
+
+.node-circle.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-composite);
+  border-color: var(--primary-color);
+}
+
+.node-circle.clickable:active {
+  transform: scale(0.95);
+}
+
+.node-circle.prime {
+  border-color: var(--prime-color);
+  background-color: var(--prime-bg);
+  color: var(--prime-color);
+  box-shadow: var(--glow-prime);
+}
+
+.node-circle.composite {
+  border-color: var(--composite-color);
+  background-color: var(--composite-bg);
+  color: var(--composite-color);
+}
+
+/* Base App Layout */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 3rem;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  font-family: 'Roboto Mono', monospace;
+}
